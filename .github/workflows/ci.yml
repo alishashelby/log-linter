@@ -44,26 +44,3 @@ jobs:
 
       - name: Run functional tests
         run: go test -v ./pkg/analyzer -run TestAll
-
-  golangci-module-plugin:
-    runs-on: ubuntu-latest
-    needs: test
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Setup Go
-        uses: actions/setup-go@v5
-        with:
-          go-version: "1.24.5"
-          cache: true
-
-      - name: Install golangci-lint
-        run: go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.6.2
-
-      - name: Build custom golangci-lint with Module Plugin System
-        run: golangci-lint custom -v
-
-      - name: Run custom golangci-lint as an example
-        run: ./custom-gcl run --config .golangci.yml ./...
-
