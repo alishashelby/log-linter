@@ -1,0 +1,24 @@
+version: "2"
+
+linters:
+  default: none
+  enable:
+    - loglint
+
+  settings:
+    custom:
+      loglint:
+        type: "module"
+        description: "Checks that log messages' compliance with established rules"
+        settings:
+          enable_lowercase: true
+          enable_english_only: true
+          enable_special_symbols: true
+          enable_sensitive: true
+          sensitive_keywords:
+            - password
+            - token
+            - api_key
+            - secret
+          allowed_punctuation: ".,_:"
+
